@@ -180,7 +180,11 @@ export default function Home() {
   }
 
   useEffect(() => {
-    fetchHealth();
+    const timer = setTimeout(() => {
+      void fetchHealth();
+    }, 0);
+
+    return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
